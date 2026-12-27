@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NurseCare — Asuhan Keperawatan</title>
+<style>
+:root{--green:#176b57;--dark:#143d34;--mint:#e9f4ef;--bg:#f5f7f6;--line:#e2e9e5;--muted:#718078;--ink:#20312a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:650}
+.app{display:flex;min-height:100vh}.side{width:245px;background:#fff;border-right:1px solid var(--line);padding:24px 16px;position:fixed;inset:0 auto 0 0;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;font-weight:850;font-size:19px;color:var(--dark);padding:0 8px 28px}.logo{width:36px;height:36px;background:var(--green);color:white;border-radius:11px;display:grid;place-items:center;font-size:20px}
+.navlabel{font-size:10px;color:#9aa69f;font-weight:800;letter-spacing:1.2px;padding:12px 10px 8px}.nav button{display:flex;width:100%;text-align:left;gap:12px;align-items:center;background:transparent;color:#63736b;margin:3px 0;padding:11px 12px}.nav button.active,.nav button:hover{background:var(--mint);color:var(--green)}
+.main{margin-left:245px;width:calc(100% - 245px);padding:28px 34px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.eyebrow{color:var(--muted);font-size:12px}.top h1{font-size:25px;margin:2px 0}.top-actions{display:flex;gap:8px}.primary{background:var(--green);color:white}.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0ef;color:#b53c34}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:4px}.panel{margin-bottom:16px}.panel h2{font-size:16px;margin:0 0 16px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:700;color:#52635a}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #dce5df;border-radius:8px;background:white;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b5714}textarea{min-height:78px;resize:vertical}.muted{color:var(--muted)}.hidden{display:none!important}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}td{font-size:13px}.actions{display:flex;gap:6px}.small{padding:7px 10px;font-size:12px}.stepbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.stepbar button{background:#fff;border:1px solid var(--line);color:#65756d;font-size:12px}.stepbar button.active{background:var(--green);color:#fff;border-color:var(--green)}.formfoot{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.notice{background:#fff8e7;border:1px solid #f1dfad;color:#765c21;padding:12px;border-radius:10px;font-size:12px;margin-bottom:16px}.empty{text-align:center;color:var(--muted);padding:35px}.pill{background:var(--mint);color:var(--green);padding:4px 8px;border-radius:20px;font-size:11px}
+@media(max-width:850px){.side{width:68px;padding:16px 8px}.brand{padding:0 8px 20px}.brand span:last-child,.navlabel,.nav button span:last-child{display:none}.nav button{justify-content:center;padding:12px 5px}.main{margin-left:68px;width:calc(100% - 68px);padding:20px 15px}.cards{grid-template-columns:1fr 1fr}.top{align-items:flex-start;gap:12px;flex-direction:column}}
+@media(max-width:560px){.grid,.cards{grid-template-columns:1fr}.top-actions{flex-wrap:wrap}.main{padding:16px 10px}.stat{padding:14px}}
+@media print{.side,.top,.no-print,.stepbar,.formfoot{display:none!important}.main{margin:0;width:100%;padding:0}.panel,.stat{border:0;padding:8px 0;break-inside:avoid}.print-title{display:block!important}body{background:#fff;font-size:11px}input,textarea,select{border:0;padding:2px 0;appearance:none}textarea{min-height:0}.grid{gap:6px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">✚</div><span>NurseCare</span></div>
+ <div class="navlabel">MENU UTAMA</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span>▦</span><span>Dashboard</span></button>
+  <button data-page="records"><span>▤</span><span>Data Asuhan</span></button>
+  <button data-page="editor"><span>＋</span><span>Form Asuhan</span></button>
+ </nav>
+ <div class="navlabel">LAINNYA</div>
+ <nav class="nav"><button data-page="settings"><span>⚙</span><span>Pengaturan Database</span></button></nav>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">SISTEM DOKUMENTASI KEPERAWATAN</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions no-print"><button class="secondary" id="refreshBtn">↻ Muat ulang</button><button class="primary" id="newBtn">＋ Buat Asuhan</button></div></header>
+<section id="dashboardPage">
+ <div class="cards"><div class="stat"><small>Total data asuhan</small><strong id="countAll">0</strong></div><div class="stat"><small>Data tersimpan di perangkat</small><strong id="countLocal">0</strong></div><div class="stat"><small>Status database</small><strong id="dbStatus" style="font-size:17px">Lokal</strong></div></div>
+ <div class="panel"><div class="section-head"><h2>Data Asuhan Terbaru</h2><button class="secondary small" data-goto="records">Lihat semua</button></div><div id="recentList"></div></div>
+ <div class="notice">Mode awal menyimpan data di browser perangkat ini. Agar data dapat dilihat bersama melalui internet, hubungkan database Supabase pada menu Pengaturan Database dan unggah aplikasi ke hosting publik.</div>
+</section>
+<section id="recordsPage" class="hidden">
+ <div class="panel"><div class="section-head"><h2>Semua Data Asuhan</h2><input id="searchBox" placeholder="Cari nama / nomor rekam medis..." style="max-width:280px"></div><div id="recordsList"></div></div>
+</section>
+<section id="editorPage" class="hidden">
+ <div class="notice">Isi data simulasi untuk latihan. Jangan masukkan identitas atau informasi kesehatan pasien nyata ke aplikasi publik ini.</div>
+ <div class="stepbar" id="steps"></div>
+ <div class="panel"><div class="section-head"><h2 id="stepTitle">Pengkajian</h2><span class="pill" id="stepCount">1 dari 6</span></div>
+ <form id="careForm">
+  <div class="step" data-step="0"><div class="grid">
+   <div class="field"><label>Nama / Inisial Pasien *</label><input name="nama" required placeholder="Contoh: Tn. A"></div>
+   <div class="field"><label>No. Rekam Medis</label><input name="rm" placeholder="Nomor RM"></div>
+   <div class="field"><label>Tempat / Ruang</label><input name="ruang" placeholder="Contoh: Ruang Mawar"></div>
+   <div class="field"><label>Tanggal Pengkajian</label><input name="tanggal" type="date"></div>
+   <div class="field"><label>Usia</label><input name="usia" placeholder="Tahun"></div>
+   <div class="field"><label>Jenis Kelamin</label><select name="jk"><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+   <div class="field"><label>Agama</label><input name="agama"></div><div class="field"><label>Pendidikan</label><input name="pendidikan"></div>
+   <div class="field"><label>Pekerjaan</label><input name="pekerjaan"></div><div class="field"><label>Diagnosis Medis</label><input name="medis"></div>
+   <div class="field full"><label>Keluhan Utama</label><textarea name="keluhan"></textarea></div>
+   <div class="field full"><label>Riwayat Kesehatan Sekarang</label><textarea name="riwayat_sekarang"></textarea></div>
+   <div class="field full"><label>Riwayat Kesehatan Dahulu</label><textarea name="riwayat_dahulu"></textarea></div>
+   <div class="field full"><label>Riwayat Kesehatan Keluarga</label><textarea name="riwayat_keluarga"></textarea></div>
+   <div class="field full"><label>Pemeriksaan Fisik / Head-to-toe</label><textarea name="fisik" placeholder="Kepala, mata, THT, thoraks, abdomen, ekstremitas, kulit, dan lainnya..."></textarea></div>
+   <div class="field"><label>Tekanan Darah</label><input name="td" placeholder="120/80 mmHg"></div><div class="field"><label>Nadi</label><input name="nadi" placeholder="x/menit"></div>
+   <div class="field"><label>Frekuensi Napas</label><input name="rr" placeholder="x/menit"></div><div class="field"><label>Suhu</label><input name="suhu" placeholder="°C"></div>
+   <div class="field"><label>SpO₂</label><input name="spo2" placeholder="%"></div><div class="field"><label>Berat / Tinggi Badan</label><input name="bbtb" placeholder="kg / cm"></div>
+   <div class="field full"><label>Pola Fungsi Kesehatan / Data Tambahan</label><textarea name="pola" placeholder="Nutrisi, eliminasi, aktivitas, tidur, kognitif, konsep diri, peran, koping, nilai dan keyakinan..."></textarea></div>
+  </div></div>
+  <div class="step hidden" data-step="1"><div class="grid">
+   <div class="field full"><label>Data Subjektif (DS)</label><textarea name="ds" placeholder="Data yang disampaikan pasien/keluarga"></textarea></div>
+   <div class="field full"><label>Data Objektif (DO)</label><textarea name="do" placeholder="Hasil observasi, pemeriksaan fisik, dan penunjang"></textarea></div>
+   <div class="field full"><label>Etiologi / Faktor Penyebab</label><textarea name="etiologi"></textarea></div>
+   <div class="field full"><label>Masalah Keperawatan</label><textarea name="masalah"></textarea></div>
+  </div></div>
+  <div class="step hidden" data-step="2"><div class="grid">
+   <div class="field"><label>Kode Diagnosa (bila digunakan)</label><input name="kode_dx"></div>
+   <div class="field"><label>Jenis Diagnosa</label><select name="jenis_dx"><option value="">Pilih</option><option>Aktual</option><option>Risiko</option><option>Promosi Kesehatan</option></select></div>
+   <div class="field full"><label>Diagnosa Keperawatan *</label><textarea name="diagnosa" placeholder="Tuliskan rumusan diagnosa keperawatan"></textarea></div>
+   <div class="field full"><label>Berhubungan dengan (b.d.)</label><textarea name="bd"></textarea></div>
+   <div class="field full"><label>Ditandai dengan (d.d.) / Faktor Risiko</label><textarea name="dd"></textarea></div>
+   <div class="field full"><label>Prioritas / Urutan Diagnosa</label><input name="prioritas" placeholder="Contoh: Prioritas 1"></div>
+  </div></div>
+  <div class="step hidden" data-step="3"><div class="grid">
+   <div class="field full"><label>Tujuan / Kriteria Hasil</label><textarea name="tujuan"></textarea></div>
+   <div class="field full"><label>Luaran Keperawatan (indikator & target)</label><textarea name="luaran"></textarea></div>
+   <div class="field full"><label>Intervensi Observasi</label><textarea name="obs"></textarea></div>
+   <div class="field full"><label>Intervensi Terapeutik</label><textarea name="terapi"></textarea></div>
+   <div class="field full"><label>Intervensi Edukasi</label><textarea name="edukasi"></textarea></div>
+   <div class="field full"><label>Intervensi Kolaborasi</label><textarea name="kolab"></textarea></div>
+  </div></div>
+  <div class="step hidden" data-step="4"><div class="grid">
+   <div class="field full"><label>Tanggal & Jam Implementasi</label><input name="waktu_impl" type="datetime-local"></div>
+   <div class="field full"><label>Tindakan Keperawatan yang Dilakukan</label><textarea name="tindakan" style="min-height:150px"></textarea></div>
+   <div class="field full"><label>Respons Pasien</label><textarea name="respons"></textarea></div>
+   <div class="field"><label>Nama Perawat / Mahasiswa</label><input name="pelaksana"></div>
+  </div></div>
+  <div class="step hidden" data-step="5"><div class="grid">
+   <div class="field full"><label>S — Subjective</label><textarea name="soap_s"></textarea></div>
+   <div class="field full"><label>O — Objective</label><textarea name="soap_o"></textarea></div>
+   <div class="field full"><label>A — Assessment</label><textarea name="soap_a"></textarea></div>
+   <div class="field full"><label>P — Planning</label><textarea name="soap_p"></textarea></div>
+   <div class="field"><label>Tanggal Evaluasi</label><input name="tanggal_eval" type="date"></div>
+  </div></div>
+ </form>
+ <div class="formfoot"><button class="secondary" id="prevStep">← Sebelumnya</button><div><button class="secondary" id="cancelEdit">Batal</button> <button class="primary" id="nextStep">Selanjutnya →</button><button class="primary hidden" id="saveRecord">Simpan Asuhan</button></div></div>
+ </div>
+</section>
+<section id="settingsPage" class="hidden">
+ <div class="panel"><h2>Hubungkan Database Online (Supabase)</h2><p class="muted">Supabase menyimpan data secara online agar dapat diakses bersama dari perangkat berbeda. Buat project Supabase, lalu masukkan URL dan anon/public key di bawah ini.</p>
+ <div class="grid"><div class="field full"><label>Project URL</label><input id="supabaseUrl" placeholder="https://xxxxx.supabase.co"></div><div class="field full"><label>Anon / Publishable Key</label><textarea id="supabaseKey" placeholder="Masukkan anon public key Supabase"></textarea></div></div>
+ <div style="display:flex;gap:8px;margin-top:14px"><button class="primary" id="connectDb">Simpan & Hubungkan</button><button class="secondary" id="disconnectDb">Gunakan Mode Lokal</button></div><p id="connectionMsg" class="muted"></p></div>
+ <div class="panel"><h2>Langkah menyiapkan database</h2><ol><li>Buat project di <b>supabase.com</b>.</li><li>Buka SQL Editor dan jalankan SQL dari file <b>supabase_setup.sql</b> yang disertakan.</li><li>Salin Project URL dan anon/public key dari Project Settings → API.</li><li>Tempel di atas, lalu tekan Simpan & Hubungkan.</li><li>Unggah file <b>index.html</b> ke layanan hosting HTTPS seperti GitHub Pages atau Netlify.</li></ol><p class="muted">Catatan: kebijakan demo membuat data dapat dibaca/ditulis publik. Gunakan hanya data latihan/dummy, bukan data pasien nyata. Untuk penggunaan klinis dibutuhkan autentikasi, pembatasan akses, audit, dan perlindungan data yang sesuai.</p></div>
+</section>
+<div id="printArea" class="hidden"></div>
+</main></div>
+<script>
+const pages=['dashboard','records','editor','settings'], titles={dashboard:'Dashboard',records:'Data Asuhan',editor:'Form Asuhan Keperawatan',settings:'Pengaturan Database'};
+const steps=['Pengkajian','Analisa Data','Diagnosa Keperawatan','Intervensi','Implementasi','Evaluasi'];
+let currentStep=0, editingId=null, data=[], online=false, sb=null;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const form=$('#careForm');
+function showPage(p){pages.forEach(x=>$('#'+x+'Page').classList.toggle('hidden',x!==p));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#pageTitle').textContent=titles[p];if(p==='dashboard'||p==='records')render();}
+$$('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$$('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+$('#newBtn').onclick=()=>newRecord();$('#refreshBtn').onclick=loadData;
+function renderSteps(){ $('#steps').innerHTML=steps.map((s,i)=>`<button type="button" class="${i===currentStep?'active':''}" data-stepgo="${i}">${i+1}. ${s}</button>`).join('');$$('[data-stepgo]').forEach(b=>b.onclick=()=>goStep(+b.dataset.stepgo));$$('.step').forEach((s,i)=>s.classList.toggle('hidden',i!==currentStep));$('#stepTitle').textContent=steps[currentStep];$('#stepCount').textContent=(currentStep+1)+' dari 6';$('#prevStep').disabled=currentStep===0;$('#nextStep').classList.toggle('hidden',currentStep===5);$('#saveRecord').classList.toggle('hidden',currentStep!==5);}
+function goStep(n){currentStep=Math.max(0,Math.min(5,n));renderSteps();}
+function newRecord(){editingId=null;form.reset();form.elements.tanggal.value=new Date().toISOString().slice(0,10);goStep(0);showPage('editor');}
+$('#prevStep').onclick=()=>goStep(currentStep-1);$('#nextStep').onclick=()=>{if(currentStep===0&&!form.elements.nama.reportValidity())return;goStep(currentStep+1)};$('#cancelEdit').onclick=()=>showPage('records');
+function formData(){return Object.fromEntries(new FormData(form).entries())}
+function fillForm(obj){form.reset();Object.entries(obj||{}).forEach(([k,v])=>{if(form.elements[k])form.elements[k].value=v??''})}
+async function loadData(){try{if(sb){let {data:rows,error}=await sb.from('nursing_records').select('*').order('created_at',{ascending:false});if(error)throw error;data=rows.map(r=>({id:r.id,created_at:r.created_at,...r.record}));online=true;}else{data=JSON.parse(localStorage.getItem('nursecare_records')||'[]');online=false;}}catch(e){online=false;$('#connectionMsg').textContent='Koneksi gagal: '+e.message;data=JSON.parse(localStorage.getItem('nursecare_records')||'[]');}$('#dbStatus').textContent=online?'Online':'Lokal';$('#countAll').textContent=data.length;$('#countLocal').textContent=data.length;render();}
+async function persist(record){if(sb){const payload={id:record.id,patient_name:record.nama,record:Object.fromEntries(Object.entries(record).filter(([k])=>!['id','created_at'].includes(k)))};let q=editingId?sb.from('nursing_records').update(payload).eq('id',record.id):sb.from('nursing_records').insert(payload);const {error}=await q;if(error)throw error;}else{let idx=data.findIndex(x=>x.id===record.id);if(idx>=0)data[idx]=record;else data.unshift(record);localStorage.setItem('nursecare_records',JSON.stringify(data));}}
+$('#saveRecord').onclick=async()=>{if(!form.elements.nama.reportValidity())return;let record={...formData(),id:editingId||crypto.randomUUID(),created_at:new Date().toISOString()};try{await persist(record);alert('Data asuhan berhasil disimpan.');await loadData();showPage('records');}catch(e){alert('Gagal menyimpan: '+e.message)}};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){let rows=data;let query=($('#searchBox')?.value||'').toLowerCase();rows=rows.filter(r=>(r.nama+' '+r.rm).toLowerCase().includes(query));let html=rows.length?`<div class="tablewrap"><table><thead><tr><th>Pasien</th><th>No. RM</th><th>Tanggal</th><th>Diagnosis</th><th>Aksi</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.nama)}</b><br><span class="muted">${esc(r.ruang)}</span></td><td>${esc(r.rm)}</td><td>${esc(r.tanggal)}</td><td>${esc(r.diagnosa||r.medis||'—')}</td><td><div class="actions"><button class="secondary small" onclick="editRecord('${r.id}')">Edit</button><button class="secondary small" onclick="printRecord('${r.id}')">Cetak</button><button class="danger small" onclick="deleteRecord('${r.id}')">Hapus</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada data asuhan. Klik “Buat Asuhan” untuk mulai.</div>';$('#recordsList').innerHTML=html;$('#recentList').innerHTML=rows.slice(0,5).length?`<div class="tablewrap"><table><thead><tr><th>Pasien</th><th>Tanggal</th><th>Diagnosa</th><th></th></tr></thead><tbody>${rows.slice(0,5).map(r=>`<tr><td>${esc(r.nama)}</td><td>${esc(r.tanggal)}</td><td>${esc(r.diagnosa||'—')}</td><td><button class="secondary small" onclick="printRecord('${r.id}')">Cetak</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Belum ada data.</div>';$('#countAll').textContent=data.length;$('#countLocal').textContent=data.length;$('#dbStatus').textContent=online?'Online':'Lokal';}
+$('#searchBox').oninput=render;
+window.editRecord=id=>{let r=data.find(x=>x.id===id);if(!r)return;editingId=id;fillForm(r);goStep(0);showPage('editor')};
+window.deleteRecord=async id=>{if(!confirm('Hapus data asuhan ini?'))return;try{if(sb){let {error}=await sb.from('nursing_records').delete().eq('id',id);if(error)throw error;}else{data=data.filter(x=>x.id!==id);localStorage.setItem('nursecare_records',JSON.stringify(data));}await loadData();}catch(e){alert('Gagal menghapus: '+e.message)}};
+function printable(r){let groups=[['PENGKAJIAN',['nama','rm','ruang','tanggal','usia','jk','agama','pendidikan','pekerjaan','medis','keluhan','riwayat_sekarang','riwayat_dahulu','riwayat_keluarga','fisik','td','nadi','rr','suhu','spo2','bbtb','pola']],['ANALISA DATA',['ds','do','etiologi','masalah']],['DIAGNOSA KEPERAWATAN',['kode_dx','jenis_dx','diagnosa','bd','dd','prioritas']],['INTERVENSI',['tujuan','luaran','obs','terapi','edukasi','kolab']],['IMPLEMENTASI',['waktu_impl','tindakan','respons','pelaksana']],['EVALUASI (SOAP)',['tanggal_eval','soap_s','soap_o','soap_a','soap_p']]];let labels={nama:'Nama / Inisial Pasien',rm:'No. Rekam Medis',ruang:'Ruang',tanggal:'Tanggal Pengkajian',usia:'Usia',jk:'Jenis Kelamin',agama:'Agama',pendidikan:'Pendidikan',pekerjaan:'Pekerjaan',medis:'Diagnosis Medis',keluhan:'Keluhan Utama',riwayat_sekarang:'Riwayat Kesehatan Sekarang',riwayat_dahulu:'Riwayat Kesehatan Dahulu',riwayat_keluarga:'Riwayat Kesehatan Keluarga',fisik:'Pemeriksaan Fisik',td:'Tekanan Darah',nadi:'Nadi',rr:'Frekuensi Napas',suhu:'Suhu',spo2:'SpO₂',bbtb:'BB / TB',pola:'Pola Fungsi Kesehatan',ds:'Data Subjektif',do:'Data Objektif',etiologi:'Etiologi',masalah:'Masalah Keperawatan',kode_dx:'Kode Diagnosa',jenis_dx:'Jenis Diagnosa',diagnosa:'Diagnosa Keperawatan',bd:'Berhubungan dengan',dd:'Ditandai dengan / Faktor Risiko',prioritas:'Prioritas',tujuan:'Tujuan / Kriteria Hasil',luaran:'Luaran Keperawatan',obs:'Observasi',terapi:'Terapeutik',edukasi:'Edukasi',kolab:'Kolaborasi',waktu_impl:'Tanggal & Jam',tindakan:'Tindakan Keperawatan',respons:'Respons Pasien',pelaksana:'Pelaksana',tanggal_eval:'Tanggal Evaluasi',soap_s:'S — Subjective',soap_o:'O — Objective',soap_a:'A — Assessment',soap_p:'P — Planning'};return `<div class="print-title"><h1>NURSECARE — LAPORAN ASUHAN KEPERAWATAN</h1><p>Dokumen latihan / pendidikan</p></div>`+groups.map(([g,keys])=>`<div class="panel"><h2>${g}</h2><div class="grid">${keys.filter(k=>r[k]).map(k=>`<div><b>${labels[k]}</b><div style="white-space:pre-wrap">${esc(r[k])}</div></div>`).join('')}</div></div>`).join('')+`<p style="margin-top:30px">Perawat / Mahasiswa: ____________________ &nbsp;&nbsp; Pembimbing: ____________________</p>`;}
+window.printRecord=id=>{let r=data.find(x=>x.id===id);if(!r)return;let w=window.open('','_blank');w.document.write(`<html><head><title>Laporan Asuhan</title><style>body{font:12px Arial;padding:25px;color:#222}h1{font-size:19px}h2{font-size:14px;border-bottom:1px solid #aaa;padding-bottom:5px}.panel{margin:15px 0;break-inside:avoid}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid>div{white-space:pre-wrap}b{display:block;margin-bottom:3px}@media print{body{padding:0}}</style></head><body>${printable(r)}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();};
+$('#connectDb').onclick=async()=>{let url=$('#supabaseUrl').value.trim(),key=$('#supabaseKey').value.trim();if(!url||!key){$('#connectionMsg').textContent='URL dan key wajib diisi.';return}try{if(!window.supabase)await new Promise((res,rej)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=res;s.onerror=rej;document.head.append(s)});sb=window.supabase.createClient(url,key);let {error}=await sb.from('nursing_records').select('id').limit(1);if(error)throw error;localStorage.setItem('nursecare_url',url);localStorage.setItem('nursecare_key',key);$('#connectionMsg').textContent='Database berhasil terhubung.';await loadData()}catch(e){sb=null;$('#connectionMsg').textContent='Gagal terhubung: '+e.message}};
+$('#disconnectDb').onclick=()=>{sb=null;localStorage.removeItem('nursecare_url');localStorage.removeItem('nursecare_key');$('#connectionMsg').textContent='Mode lokal aktif.';loadData()};
+(async()=>{let u=localStorage.getItem('nursecare_url'),k=localStorage.getItem('nursecare_key');if(u&&k){$('#supabaseUrl').value=u;$('#supabaseKey').value=k;$('#connectDb').click()}else loadData();renderSteps()})();
+</script>
+</body></html>
